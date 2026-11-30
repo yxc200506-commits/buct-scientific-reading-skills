@@ -1,0 +1,21 @@
+{
+  "segments": [
+    {
+      "segment_id": "p001.par01.s01",
+      "source_lang": "en",
+      "source": "Under 450 nm illumination, arm A reached 5 mW, whereas arm B reached 8 mW [1].",
+      "target": "在 450 nm 照明下，A 组达到 5 mW，而 B 组达到 8 mW [1]。",
+      "pairs": [
+        {"source_anchor": "arm A", "target_anchor": "A 组"},
+        {"source_anchor": "arm B", "target_anchor": "B 组"}
+      ]
+    },
+    {
+      "segment_id": "p001.par01.s02",
+      "source_lang": "en",
+      "source": "The coating did not significantly reduce transmission (Eq. 2).",
+      "target": "该涂层未显著降低透射率（Eq. 2）。",
+      "pairs": []
+    }
+  ]
+}

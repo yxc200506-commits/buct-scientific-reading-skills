@@ -1,0 +1,886 @@
+{
+  "nanopublications": [
+    {
+      "synthetic": true,
+      "assertion": {
+        "subject": "棱镜传感器A",
+        "relation": "产生峰值波长",
+        "object": "510 nm",
+        "scope": [
+          "入射角20°"
+        ],
+        "kind": "observation"
+      },
+      "evidence": [
+        {
+          "source_id": "source:sha256:219b3484ef665696c8482ba3a3f53ca65c6572955e8fd94ef7fb1cd6181e31b0",
+          "quote": "在入射角20°时，棱镜传感器A产生峰值波长510 nm。",
+          "locator": {
+            "file": "source.txt",
+            "paragraph": 2
+          },
+          "support_direction": "supports"
+        }
+      ],
+      "source": {
+        "title": "虚构多语言光学传感器测试集",
+        "authors": [
+          "Synthetic Fixture Generator"
+        ],
+        "year": 2026,
+        "version": "1.0",
+        "identifiers": {}
+      },
+      "nanopub_publication": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "created_by": "generate.py",
+        "version": "1.0"
+      },
+      "uncertainty": {
+        "level": "low",
+        "reasons": [
+          "synthetic: statement is copied exactly from the generated fictional source"
+        ]
+      },
+      "id": "nano:sha256:79a245afbcb07c52cfb3b41b83d00372b0f8795ee9e8dc6f90643e4a62c33cf5"
+    },
+    {
+      "synthetic": true,
+      "assertion": {
+        "subject": "Sensor B",
+        "relation": "has response time",
+        "object": "8 ms",
+        "scope": [
+          "at 22 °C"
+        ],
+        "kind": "observation"
+      },
+      "evidence": [
+        {
+          "source_id": "source:sha256:219b3484ef665696c8482ba3a3f53ca65c6572955e8fd94ef7fb1cd6181e31b0",
+          "quote": "At 22 °C, Sensor B has a response time of 8 ms.",
+          "locator": {
+            "file": "source.txt",
+            "paragraph": 3
+          },
+          "support_direction": "supports"
+        }
+      ],
+      "source": {
+        "title": "虚构多语言光学传感器测试集",
+        "authors": [
+          "Synthetic Fixture Generator"
+        ],
+        "year": 2026,
+        "version": "1.0",
+        "identifiers": {}
+      },
+      "nanopub_publication": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "created_by": "generate.py",
+        "version": "1.0"
+      },
+      "uncertainty": {
+        "level": "low",
+        "reasons": [
+          "synthetic: statement is copied exactly from the generated fictional source"
+        ]
+      },
+      "id": "nano:sha256:d5370fcc0309445893c805462880754401654e78e64b138efeffb004c6d4b9bb"
+    },
+    {
+      "synthetic": true,
+      "assertion": {
+        "subject": "Capteur C",
+        "relation": "présente une sensibilité",
+        "object": "2,4 V/lux",
+        "scope": [
+          "sous lumière verte"
+        ],
+        "kind": "observation"
+      },
+      "evidence": [
+        {
+          "source_id": "source:sha256:219b3484ef665696c8482ba3a3f53ca65c6572955e8fd94ef7fb1cd6181e31b0",
+          "quote": "Sous lumière verte, le capteur C présente une sensibilité de 2,4 V/lux.",
+          "locator": {
+            "file": "source.txt",
+            "paragraph": 4
+          },
+          "support_direction": "supports"
+        }
+      ],
+      "source": {
+        "title": "虚构多语言光学传感器测试集",
+        "authors": [
+          "Synthetic Fixture Generator"
+        ],
+        "year": 2026,
+        "version": "1.0",
+        "identifiers": {}
+      },
+      "nanopub_publication": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "created_by": "generate.py",
+        "version": "1.0"
+      },
+      "uncertainty": {
+        "level": "low",
+        "reasons": [
+          "synthetic: statement is copied exactly from the generated fictional source"
+        ]
+      },
+      "id": "nano:sha256:dafa362d34e63d2eef1bef6101487eac48c2a01451fab0fba0c06f02bd095121"
+    },
+    {
+      "synthetic": true,
+      "assertion": {
+        "subject": "Sensor D",
+        "relation": "reports noise floor",
+        "object": "-62 dBV",
+        "scope": [
+          "bandwidth 1 kHz"
+        ],
+        "kind": "observation"
+      },
+      "evidence": [
+        {
+          "source_id": "source:sha256:219b3484ef665696c8482ba3a3f53ca65c6572955e8fd94ef7fb1cd6181e31b0",
+          "quote": "With a 1 kHz bandwidth, Sensor D reports a noise floor of -62 dBV.",
+          "locator": {
+            "file": "source.txt",
+            "paragraph": 5
+          },
+          "support_direction": "supports"
+        }
+      ],
+      "source": {
+        "title": "虚构多语言光学传感器测试集",
+        "authors": [
+          "Synthetic Fixture Generator"
+        ],
+        "year": 2026,
+        "version": "1.0",
+        "identifiers": {}
+      },
+      "nanopub_publication": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "created_by": "generate.py",
+        "version": "1.0"
+      },
+      "uncertainty": {
+        "level": "low",
+        "reasons": [
+          "synthetic: statement is copied exactly from the generated fictional source"
+        ]
+      },
+      "id": "nano:sha256:9d5d1f8fe350a0569f2707904e3624fab5bb12d06195e05962e38f0822ef0f4e"
+    },
+    {
+      "synthetic": true,
+      "assertion": {
+        "subject": "光纤探头E",
+        "relation": "弯曲损耗为",
+        "object": "0.7 dB",
+        "scope": [
+          "弯曲半径15 mm"
+        ],
+        "kind": "observation"
+      },
+      "evidence": [
+        {
+          "source_id": "source:sha256:219b3484ef665696c8482ba3a3f53ca65c6572955e8fd94ef7fb1cd6181e31b0",
+          "quote": "弯曲半径为15 mm时，光纤探头E的弯曲损耗为0.7 dB。",
+          "locator": {
+            "file": "source.txt",
+            "paragraph": 6
+          },
+          "support_direction": "supports"
+        }
+      ],
+      "source": {
+        "title": "虚构多语言光学传感器测试集",
+        "authors": [
+          "Synthetic Fixture Generator"
+        ],
+        "year": 2026,
+        "version": "1.0",
+        "identifiers": {}
+      },
+      "nanopub_publication": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "created_by": "generate.py",
+        "version": "1.0"
+      },
+      "uncertainty": {
+        "level": "low",
+        "reasons": [
+          "synthetic: statement is copied exactly from the generated fictional source"
+        ]
+      },
+      "id": "nano:sha256:c7d48199a977cfbb2f8ffe2e00d3037654b626fddfdad886ea6c094792135595"
+    },
+    {
+      "synthetic": true,
+      "assertion": {
+        "subject": "Detector F",
+        "relation": "detects irradiance down to",
+        "object": "3 µW/cm²",
+        "scope": [
+          "blue channel"
+        ],
+        "kind": "observation"
+      },
+      "evidence": [
+        {
+          "source_id": "source:sha256:219b3484ef665696c8482ba3a3f53ca65c6572955e8fd94ef7fb1cd6181e31b0",
+          "quote": "In the blue channel, Detector F detects irradiance down to 3 µW/cm².",
+          "locator": {
+            "file": "source.txt",
+            "paragraph": 7
+          },
+          "support_direction": "supports"
+        }
+      ],
+      "source": {
+        "title": "虚构多语言光学传感器测试集",
+        "authors": [
+          "Synthetic Fixture Generator"
+        ],
+        "year": 2026,
+        "version": "1.0",
+        "identifiers": {}
+      },
+      "nanopub_publication": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "created_by": "generate.py",
+        "version": "1.0"
+      },
+      "uncertainty": {
+        "level": "low",
+        "reasons": [
+          "synthetic: statement is copied exactly from the generated fictional source"
+        ]
+      },
+      "id": "nano:sha256:137402cbd036df6bd9445f6d49a4362d9f74c949be34e78996cd1a5ee045ddbe"
+    },
+    {
+      "synthetic": true,
+      "assertion": {
+        "subject": "センサーG",
+        "relation": "示す直線性誤差",
+        "object": "1.2 %",
+        "scope": [
+          "0–100 lx"
+        ],
+        "kind": "observation"
+      },
+      "evidence": [
+        {
+          "source_id": "source:sha256:219b3484ef665696c8482ba3a3f53ca65c6572955e8fd94ef7fb1cd6181e31b0",
+          "quote": "0–100 lxの範囲で、センサーGは1.2 %の直線性誤差を示す。",
+          "locator": {
+            "file": "source.txt",
+            "paragraph": 8
+          },
+          "support_direction": "supports"
+        }
+      ],
+      "source": {
+        "title": "虚构多语言光学传感器测试集",
+        "authors": [
+          "Synthetic Fixture Generator"
+        ],
+        "year": 2026,
+        "version": "1.0",
+        "identifiers": {}
+      },
+      "nanopub_publication": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "created_by": "generate.py",
+        "version": "1.0"
+      },
+      "uncertainty": {
+        "level": "low",
+        "reasons": [
+          "synthetic: statement is copied exactly from the generated fictional source"
+        ]
+      },
+      "id": "nano:sha256:d37aba2a54f85e874ed78942173bdd190bd5825aa330ef8d608628261b3e2f47"
+    },
+    {
+      "synthetic": true,
+      "assertion": {
+        "subject": "Interferometer H",
+        "relation": "shows fringe visibility",
+        "object": "0.81",
+        "scope": [
+          "path difference 2 mm"
+        ],
+        "kind": "observation"
+      },
+      "evidence": [
+        {
+          "source_id": "source:sha256:219b3484ef665696c8482ba3a3f53ca65c6572955e8fd94ef7fb1cd6181e31b0",
+          "quote": "At a path difference of 2 mm, Interferometer H shows fringe visibility of 0.81.",
+          "locator": {
+            "file": "source.txt",
+            "paragraph": 9
+          },
+          "support_direction": "supports"
+        }
+      ],
+      "source": {
+        "title": "虚构多语言光学传感器测试集",
+        "authors": [
+          "Synthetic Fixture Generator"
+        ],
+        "year": 2026,
+        "version": "1.0",
+        "identifiers": {}
+      },
+      "nanopub_publication": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "created_by": "generate.py",
+        "version": "1.0"
+      },
+      "uncertainty": {
+        "level": "low",
+        "reasons": [
+          "synthetic: statement is copied exactly from the generated fictional source"
+        ]
+      },
+      "id": "nano:sha256:500049444da24f5ebfc2b9fd39027f3ce1686a7415964271c20097569b96bdd0"
+    },
+    {
+      "synthetic": true,
+      "assertion": {
+        "subject": "Sensor I",
+        "relation": "saturates at",
+        "object": "4.6 V",
+        "scope": [
+          "gain 10"
+        ],
+        "kind": "observation"
+      },
+      "evidence": [
+        {
+          "source_id": "source:sha256:219b3484ef665696c8482ba3a3f53ca65c6572955e8fd94ef7fb1cd6181e31b0",
+          "quote": "At gain 10, Sensor I saturates at 4.6 V.",
+          "locator": {
+            "file": "source.txt",
+            "paragraph": 10
+          },
+          "support_direction": "supports"
+        }
+      ],
+      "source": {
+        "title": "虚构多语言光学传感器测试集",
+        "authors": [
+          "Synthetic Fixture Generator"
+        ],
+        "year": 2026,
+        "version": "1.0",
+        "identifiers": {}
+      },
+      "nanopub_publication": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "created_by": "generate.py",
+        "version": "1.0"
+      },
+      "uncertainty": {
+        "level": "low",
+        "reasons": [
+          "synthetic: statement is copied exactly from the generated fictional source"
+        ]
+      },
+      "id": "nano:sha256:c41d7abd101c72135637e8d9dcb9c798ae410745452d199e304a088e1161aee4"
+    },
+    {
+      "synthetic": true,
+      "assertion": {
+        "subject": "探测器J",
+        "relation": "暗电流为",
+        "object": "12 nA",
+        "scope": [
+          "偏置5 V"
+        ],
+        "kind": "observation"
+      },
+      "evidence": [
+        {
+          "source_id": "source:sha256:219b3484ef665696c8482ba3a3f53ca65c6572955e8fd94ef7fb1cd6181e31b0",
+          "quote": "偏置为5 V时，探测器J的暗电流为12 nA。",
+          "locator": {
+            "file": "source.txt",
+            "paragraph": 11
+          },
+          "support_direction": "supports"
+        }
+      ],
+      "source": {
+        "title": "虚构多语言光学传感器测试集",
+        "authors": [
+          "Synthetic Fixture Generator"
+        ],
+        "year": 2026,
+        "version": "1.0",
+        "identifiers": {}
+      },
+      "nanopub_publication": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "created_by": "generate.py",
+        "version": "1.0"
+      },
+      "uncertainty": {
+        "level": "low",
+        "reasons": [
+          "synthetic: statement is copied exactly from the generated fictional source"
+        ]
+      },
+      "id": "nano:sha256:0a6aa3b05291f8586bcf61dcad51782df56dd474e1dd380ec2d8c2cf63111694"
+    },
+    {
+      "synthetic": true,
+      "assertion": {
+        "subject": "Sensor K",
+        "relation": "has field of view",
+        "object": "38°",
+        "scope": [
+          "horizontal axis"
+        ],
+        "kind": "observation"
+      },
+      "evidence": [
+        {
+          "source_id": "source:sha256:219b3484ef665696c8482ba3a3f53ca65c6572955e8fd94ef7fb1cd6181e31b0",
+          "quote": "On the horizontal axis, Sensor K has a field of view of 38°.",
+          "locator": {
+            "file": "source.txt",
+            "paragraph": 12
+          },
+          "support_direction": "supports"
+        }
+      ],
+      "source": {
+        "title": "虚构多语言光学传感器测试集",
+        "authors": [
+          "Synthetic Fixture Generator"
+        ],
+        "year": 2026,
+        "version": "1.0",
+        "identifiers": {}
+      },
+      "nanopub_publication": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "created_by": "generate.py",
+        "version": "1.0"
+      },
+      "uncertainty": {
+        "level": "low",
+        "reasons": [
+          "synthetic: statement is copied exactly from the generated fictional source"
+        ]
+      },
+      "id": "nano:sha256:c74dcc2eb0bd02ebb0e183f893121f46f911e2fd2977f516c2f016bf3d9a66fa"
+    },
+    {
+      "synthetic": true,
+      "assertion": {
+        "subject": "Photodiode L",
+        "relation": "reaches quantum efficiency",
+        "object": "73 %",
+        "scope": [
+          "wavelength 650 nm"
+        ],
+        "kind": "observation"
+      },
+      "evidence": [
+        {
+          "source_id": "source:sha256:219b3484ef665696c8482ba3a3f53ca65c6572955e8fd94ef7fb1cd6181e31b0",
+          "quote": "At 650 nm, Photodiode L reaches a quantum efficiency of 73 %.",
+          "locator": {
+            "file": "source.txt",
+            "paragraph": 13
+          },
+          "support_direction": "supports"
+        }
+      ],
+      "source": {
+        "title": "虚构多语言光学传感器测试集",
+        "authors": [
+          "Synthetic Fixture Generator"
+        ],
+        "year": 2026,
+        "version": "1.0",
+        "identifiers": {}
+      },
+      "nanopub_publication": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "created_by": "generate.py",
+        "version": "1.0"
+      },
+      "uncertainty": {
+        "level": "low",
+        "reasons": [
+          "synthetic: statement is copied exactly from the generated fictional source"
+        ]
+      },
+      "id": "nano:sha256:56dc7c7fa4fadffd1ee54598a4e3374e117176bf19b75283ac38a6e01c1bdf54"
+    },
+    {
+      "synthetic": true,
+      "assertion": {
+        "subject": "传感器M",
+        "relation": "输出漂移为",
+        "object": "0.3 mV/min",
+        "scope": [
+          "预热10 min后"
+        ],
+        "kind": "observation"
+      },
+      "evidence": [
+        {
+          "source_id": "source:sha256:219b3484ef665696c8482ba3a3f53ca65c6572955e8fd94ef7fb1cd6181e31b0",
+          "quote": "预热10 min后，传感器M的输出漂移为0.3 mV/min。",
+          "locator": {
+            "file": "source.txt",
+            "paragraph": 14
+          },
+          "support_direction": "supports"
+        }
+      ],
+      "source": {
+        "title": "虚构多语言光学传感器测试集",
+        "authors": [
+          "Synthetic Fixture Generator"
+        ],
+        "year": 2026,
+        "version": "1.0",
+        "identifiers": {}
+      },
+      "nanopub_publication": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "created_by": "generate.py",
+        "version": "1.0"
+      },
+      "uncertainty": {
+        "level": "low",
+        "reasons": [
+          "synthetic: statement is copied exactly from the generated fictional source"
+        ]
+      },
+      "id": "nano:sha256:899401e603f4a447aafbbb1ec96e3f5840ed7f679e1ad27be1c45b47c723a079"
+    },
+    {
+      "synthetic": true,
+      "assertion": {
+        "subject": "Sensor N",
+        "relation": "resolves pulse spacing",
+        "object": "25 µs",
+        "scope": [
+          "threshold 0.9 V"
+        ],
+        "kind": "observation"
+      },
+      "evidence": [
+        {
+          "source_id": "source:sha256:219b3484ef665696c8482ba3a3f53ca65c6572955e8fd94ef7fb1cd6181e31b0",
+          "quote": "With a 0.9 V threshold, Sensor N resolves a pulse spacing of 25 µs.",
+          "locator": {
+            "file": "source.txt",
+            "paragraph": 15
+          },
+          "support_direction": "supports"
+        }
+      ],
+      "source": {
+        "title": "虚构多语言光学传感器测试集",
+        "authors": [
+          "Synthetic Fixture Generator"
+        ],
+        "year": 2026,
+        "version": "1.0",
+        "identifiers": {}
+      },
+      "nanopub_publication": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "created_by": "generate.py",
+        "version": "1.0"
+      },
+      "uncertainty": {
+        "level": "low",
+        "reasons": [
+          "synthetic: statement is copied exactly from the generated fictional source"
+        ]
+      },
+      "id": "nano:sha256:eaf26bc4dfd46e0c12b338b616433a850b9f24eee85b8d5cb22e437f57e7602b"
+    },
+    {
+      "synthetic": true,
+      "assertion": {
+        "subject": "Канал O",
+        "relation": "имеет коэффициент усиления",
+        "object": "6 дБ",
+        "scope": [
+          "частота 2 кГц"
+        ],
+        "kind": "observation"
+      },
+      "evidence": [
+        {
+          "source_id": "source:sha256:219b3484ef665696c8482ba3a3f53ca65c6572955e8fd94ef7fb1cd6181e31b0",
+          "quote": "На частоте 2 кГц канал O имеет коэффициент усиления 6 дБ.",
+          "locator": {
+            "file": "source.txt",
+            "paragraph": 16
+          },
+          "support_direction": "supports"
+        }
+      ],
+      "source": {
+        "title": "虚构多语言光学传感器测试集",
+        "authors": [
+          "Synthetic Fixture Generator"
+        ],
+        "year": 2026,
+        "version": "1.0",
+        "identifiers": {}
+      },
+      "nanopub_publication": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "created_by": "generate.py",
+        "version": "1.0"
+      },
+      "uncertainty": {
+        "level": "low",
+        "reasons": [
+          "synthetic: statement is copied exactly from the generated fictional source"
+        ]
+      },
+      "id": "nano:sha256:62a335c8d6a45f63a8dcea00c762bef33770595030b90c9ab6fafaac6223a03f"
+    },
+    {
+      "synthetic": true,
+      "assertion": {
+        "subject": "Sensor P",
+        "relation": "measures reflectance",
+        "object": "0.42",
+        "scope": [
+          "matte target",
+          "distance 30 cm"
+        ],
+        "kind": "observation"
+      },
+      "evidence": [
+        {
+          "source_id": "source:sha256:219b3484ef665696c8482ba3a3f53ca65c6572955e8fd94ef7fb1cd6181e31b0",
+          "quote": "For a matte target at 30 cm, Sensor P measures a reflectance of 0.42.",
+          "locator": {
+            "file": "source.txt",
+            "paragraph": 17
+          },
+          "support_direction": "supports"
+        }
+      ],
+      "source": {
+        "title": "虚构多语言光学传感器测试集",
+        "authors": [
+          "Synthetic Fixture Generator"
+        ],
+        "year": 2026,
+        "version": "1.0",
+        "identifiers": {}
+      },
+      "nanopub_publication": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "created_by": "generate.py",
+        "version": "1.0"
+      },
+      "uncertainty": {
+        "level": "low",
+        "reasons": [
+          "synthetic: statement is copied exactly from the generated fictional source"
+        ]
+      },
+      "id": "nano:sha256:13b6bb669a8692f32b76962fb7453b2c7200c832633dada59cd5a7eaaf47c539"
+    },
+    {
+      "synthetic": true,
+      "assertion": {
+        "subject": "偏振计Q",
+        "relation": "消光比为",
+        "object": "120:1",
+        "scope": [
+          "波片角度45°"
+        ],
+        "kind": "observation"
+      },
+      "evidence": [
+        {
+          "source_id": "source:sha256:219b3484ef665696c8482ba3a3f53ca65c6572955e8fd94ef7fb1cd6181e31b0",
+          "quote": "波片角度为45°时，偏振计Q的消光比为120:1。",
+          "locator": {
+            "file": "source.txt",
+            "paragraph": 18
+          },
+          "support_direction": "supports"
+        }
+      ],
+      "source": {
+        "title": "虚构多语言光学传感器测试集",
+        "authors": [
+          "Synthetic Fixture Generator"
+        ],
+        "year": 2026,
+        "version": "1.0",
+        "identifiers": {}
+      },
+      "nanopub_publication": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "created_by": "generate.py",
+        "version": "1.0"
+      },
+      "uncertainty": {
+        "level": "low",
+        "reasons": [
+          "synthetic: statement is copied exactly from the generated fictional source"
+        ]
+      },
+      "id": "nano:sha256:be62f459eea904f5cbdc080ee582c8fb8fb801a7dea8d66af912f169d696a6e0"
+    },
+    {
+      "synthetic": true,
+      "assertion": {
+        "subject": "Sensor R",
+        "relation": "retains calibration offset",
+        "object": "-0.06 V",
+        "scope": [
+          "after three cycles"
+        ],
+        "kind": "observation"
+      },
+      "evidence": [
+        {
+          "source_id": "source:sha256:219b3484ef665696c8482ba3a3f53ca65c6572955e8fd94ef7fb1cd6181e31b0",
+          "quote": "After three thermal cycles, Sensor R retains a calibration offset of -0.06 V.",
+          "locator": {
+            "file": "source.txt",
+            "paragraph": 19
+          },
+          "support_direction": "supports"
+        }
+      ],
+      "source": {
+        "title": "虚构多语言光学传感器测试集",
+        "authors": [
+          "Synthetic Fixture Generator"
+        ],
+        "year": 2026,
+        "version": "1.0",
+        "identifiers": {}
+      },
+      "nanopub_publication": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "created_by": "generate.py",
+        "version": "1.0"
+      },
+      "uncertainty": {
+        "level": "low",
+        "reasons": [
+          "synthetic: statement is copied exactly from the generated fictional source"
+        ]
+      },
+      "id": "nano:sha256:ab7773420e7e1bd65282a2c552ef85a93e71c245eec832f286ec60ff0bc52bc2"
+    },
+    {
+      "synthetic": true,
+      "assertion": {
+        "subject": "Lidar S",
+        "relation": "returns range",
+        "object": "7.5 m",
+        "scope": [
+          "white panel",
+          "indoor"
+        ],
+        "kind": "observation"
+      },
+      "evidence": [
+        {
+          "source_id": "source:sha256:219b3484ef665696c8482ba3a3f53ca65c6572955e8fd94ef7fb1cd6181e31b0",
+          "quote": "Indoors with a white panel, Lidar S returns a range of 7.5 m.",
+          "locator": {
+            "file": "source.txt",
+            "paragraph": 20
+          },
+          "support_direction": "supports"
+        }
+      ],
+      "source": {
+        "title": "虚构多语言光学传感器测试集",
+        "authors": [
+          "Synthetic Fixture Generator"
+        ],
+        "year": 2026,
+        "version": "1.0",
+        "identifiers": {}
+      },
+      "nanopub_publication": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "created_by": "generate.py",
+        "version": "1.0"
+      },
+      "uncertainty": {
+        "level": "low",
+        "reasons": [
+          "synthetic: statement is copied exactly from the generated fictional source"
+        ]
+      },
+      "id": "nano:sha256:9a978017babbc9face2caa952dbfdd32c84d03b117a48dab4c64b7c8f4e9d743"
+    },
+    {
+      "synthetic": true,
+      "assertion": {
+        "subject": "传感器T",
+        "relation": "采样频率为",
+        "object": "400 Hz",
+        "scope": [
+          "低功耗模式"
+        ],
+        "kind": "observation"
+      },
+      "evidence": [
+        {
+          "source_id": "source:sha256:219b3484ef665696c8482ba3a3f53ca65c6572955e8fd94ef7fb1cd6181e31b0",
+          "quote": "在低功耗模式下，传感器T的采样频率为400 Hz。",
+          "locator": {
+            "file": "source.txt",
+            "paragraph": 21
+          },
+          "support_direction": "supports"
+        }
+      ],
+      "source": {
+        "title": "虚构多语言光学传感器测试集",
+        "authors": [
+          "Synthetic Fixture Generator"
+        ],
+        "year": 2026,
+        "version": "1.0",
+        "identifiers": {}
+      },
+      "nanopub_publication": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "created_by": "generate.py",
+        "version": "1.0"
+      },
+      "uncertainty": {
+        "level": "low",
+        "reasons": [
+          "synthetic: statement is copied exactly from the generated fictional source"
+        ]
+      },
+      "id": "nano:sha256:0ac8124db39fda1fe3284051d679e13d340b295f897947ded9b697b1d78fcf4f"
+    }
+  ]
+}

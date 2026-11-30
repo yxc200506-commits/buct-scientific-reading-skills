@@ -1,0 +1,11 @@
+version: 1
+resources:
+  - path: ../record-schema.md
+    media_type: text/markdown
+    purpose: nanopublication_record_specification
+  - path: ../validator.py
+    media_type: text/x-python
+    purpose: offline_contract_and_record_validation
+  - path: ../example/generate.py
+    media_type: text/x-python
+    purpose: reproducible_20_assertion_synthetic_fixture

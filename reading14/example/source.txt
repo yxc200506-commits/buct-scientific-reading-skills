@@ -1,0 +1,43 @@
+【完全合成的虚构非生物光学/传感器材料；仅供工具测试】
+
+
+
+1. 在入射角20°时，棱镜传感器A产生峰值波长510 nm。
+
+2. At 22 °C, Sensor B has a response time of 8 ms.
+
+3. Sous lumière verte, le capteur C présente une sensibilité de 2,4 V/lux.
+
+4. With a 1 kHz bandwidth, Sensor D reports a noise floor of -62 dBV.
+
+5. 弯曲半径为15 mm时，光纤探头E的弯曲损耗为0.7 dB。
+
+6. In the blue channel, Detector F detects irradiance down to 3 µW/cm².
+
+7. 0–100 lxの範囲で、センサーGは1.2 %の直線性誤差を示す。
+
+8. At a path difference of 2 mm, Interferometer H shows fringe visibility of 0.81.
+
+9. At gain 10, Sensor I saturates at 4.6 V.
+
+10. 偏置为5 V时，探测器J的暗电流为12 nA。
+
+11. On the horizontal axis, Sensor K has a field of view of 38°.
+
+12. At 650 nm, Photodiode L reaches a quantum efficiency of 73 %.
+
+13. 预热10 min后，传感器M的输出漂移为0.3 mV/min。
+
+14. With a 0.9 V threshold, Sensor N resolves a pulse spacing of 25 µs.
+
+15. На частоте 2 кГц канал O имеет коэффициент усиления 6 дБ.
+
+16. For a matte target at 30 cm, Sensor P measures a reflectance of 0.42.
+
+17. 波片角度为45°时，偏振计Q的消光比为120:1。
+
+18. After three thermal cycles, Sensor R retains a calibration offset of -0.06 V.
+
+19. Indoors with a white panel, Lidar S returns a range of 7.5 m.
+
+20. 在低功耗模式下，传感器T的采样频率为400 Hz。

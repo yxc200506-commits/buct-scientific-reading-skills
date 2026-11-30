@@ -1,0 +1,29 @@
+{
+  "schema_version": "kg-1.0",
+  "sources": [
+    {"source_id": "paper-prism", "title": "Synthetic prism interferometer note"},
+    {"source_id": "paper-coating", "title": "Synthetic lens coating note"}
+  ],
+  "nodes": [
+    {"id":"n-liquid-crystal-cell","type":"physical_sample","label":"liquid crystal cell","mentions":[{"text":"liquid crystal (LC) cell","source_id":"paper-prism","paragraph_id":"p1"}],"evidence":[{"source_id":"paper-prism","paragraph_id":"p1","quote":"liquid crystal (LC) cell","stance":"author_result"}],"certainty":"high"},
+    {"id":"n-applied-voltage","type":"intervention","label":"applied voltage","mentions":[{"text":"applied voltage","source_id":"paper-prism","paragraph_id":"p2"}],"evidence":[{"source_id":"paper-prism","paragraph_id":"p2","quote":"the applied voltage","stance":"author_result"}],"certainty":"high"},
+    {"id":"n-phase-delay","type":"metric","label":"measured phase delay","mentions":[{"text":"measured phase delay","source_id":"paper-prism","paragraph_id":"p2"}],"evidence":[{"source_id":"paper-prism","paragraph_id":"p2","quote":"measured phase delay","stance":"author_result"}],"certainty":"high"},
+    {"id":"n-ar-film","type":"material_component","label":"antireflection film","mentions":[{"text":"antireflection film","source_id":"paper-prism","paragraph_id":"p2"}],"evidence":[{"source_id":"paper-prism","paragraph_id":"p2","quote":"an antireflection film on a nearby window","stance":"author_result"}],"certainty":"high"},
+    {"id":"n-lens-coating","type":"physical_sample","label":"lens coating","mentions":[{"text":"lens coating (LC)","source_id":"paper-coating","paragraph_id":"p1"}],"evidence":[{"source_id":"paper-coating","paragraph_id":"p1","quote":"A lens coating (LC)","stance":"author_result"}],"certainty":"high"},
+    {"id":"n-coated-lens","type":"physical_sample","label":"coated fused-silica lens","mentions":[{"text":"coated lens","source_id":"paper-coating","paragraph_id":"p2"}],"evidence":[{"source_id":"paper-coating","paragraph_id":"p2","quote":"the coated lens","stance":"author_result"}],"certainty":"high"},
+    {"id":"n-uncoated-state","type":"comparison_baseline","label":"same lens before coating","mentions":[{"text":"same lens before coating","source_id":"paper-coating","paragraph_id":"p2"}],"evidence":[{"source_id":"paper-coating","paragraph_id":"p2","quote":"the same lens before coating","stance":"author_result"}],"certainty":"high"},
+    {"id":"n-reflectance","type":"metric","label":"spectral reflectance","mentions":[{"text":"spectral reflectance","source_id":"paper-coating","paragraph_id":"p1"}],"evidence":[{"source_id":"paper-coating","paragraph_id":"p1","quote":"spectral reflectance","stance":"author_result"}],"certainty":"high"}
+  ],
+  "edges": [
+    {"id":"e-voltage-increases-delay","source":"n-applied-voltage","target":"n-phase-delay","relation":"increases","direction":"source_to_target","conditions":{"voltage":"2.0 V","temperature":"22 °C","sample":"this LC cell","baseline":"zero-voltage state"},"assertion_scope":"author result in paper-prism","evidence":[{"source_id":"paper-prism","paragraph_id":"p2","quote":"At 2.0 V and 22 °C, the applied voltage increased the measured phase delay of this LC cell relative to its zero-voltage state.","stance":"author_result"}],"certainty":"high"},
+    {"id":"e-coated-lens-lower-reflectance","source":"n-coated-lens","target":"n-uncoated-state","relation":"has_lower_metric_than","direction":"source_to_target","conditions":{"metric":"spectral reflectance","wavelength":"500 to 600 nm","incidence_angle":"8°"},"assertion_scope":"author result in paper-coating","evidence":[{"source_id":"paper-coating","paragraph_id":"p2","quote":"For wavelengths from 500 to 600 nm at 8° incidence, the coated lens showed lower reflectance than the same lens before coating.","stance":"author_result"}],"certainty":"high"}
+  ],
+  "alignment_decisions": [
+    {"id":"a-lc-homonym","candidates":["n-liquid-crystal-cell","n-lens-coating"],"decision":"keep_separate","reason":"LC is explicitly expanded to different physical entities in the two sources.","evidence":[{"source_id":"paper-prism","paragraph_id":"p1","quote":"liquid crystal (LC) cell","stance":"author_result"},{"source_id":"paper-coating","paragraph_id":"p1","quote":"lens coating (LC)","stance":"author_result"}]}
+  ],
+  "open_items": [
+    {"id":"o-film-phase","question":"Does the antireflection film change phase delay?","reason":"The film is mentioned, but the source explicitly says the effect was not tested.","related_ids":["n-ar-film","n-phase-delay"],"needed_evidence":"A direct phase-delay comparison with and without the film."},
+    {"id":"o-cross-study-coating","question":"Is the lens coating equivalent to the other study's antireflection film?","reason":"No cross-study comparison or composition evidence is reported.","related_ids":["n-lens-coating","n-ar-film"],"needed_evidence":"Composition and identity evidence or a direct comparison."}
+  ],
+  "change_records": [{"id":"c1","action":"initial_extract","summary":"Independent extraction of two synthetic sources, followed by homonym review."}]
+}

@@ -1,0 +1,1 @@
+{"case_id":"synthetic-001","status":"成功","answer":"已从完全合成的多语言光学/传感器文本生成20条原子观察；原文保留原语言。","sources":["source.txt 第2至21段"],"uncertainty":"全部为虚构合成夹具，只证明工作流可复现，不代表真实科研结论或基准成绩。","changes":["确定性生成20条synthetic观察记录","逐条绑定UTF-8原文段落和文件SHA-256"]}
