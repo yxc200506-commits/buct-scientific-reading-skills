@@ -9,8 +9,8 @@ def run(args,cwd): return subprocess.run([sys.executable,str(VALIDATOR),*args],c
 def write(p,obj): p.write_text(json.dumps(obj,ensure_ascii=False),encoding="utf-8")
 def source_id(p): return "source:sha256:"+hashlib.sha256(p.read_bytes()).hexdigest()
 
-def record(sid,file,para,quote,subject="A",obj="1",direction="supports",kind="observation",links=None):
-    r={"synthetic":True,"assertion":{"subject":subject,"relation":"reports","object":obj,"scope":["test"],"kind":kind},
+def record(sid,file,para,quote,subject="A",obj="1",direction="supports",kind="observation",links=None,scope=None):
+    r={"synthetic":True,"assertion":{"subject":subject,"relation":"reports","object":obj,"scope":scope or ["test"],"kind":kind},
        "evidence":[{"source_id":sid,"quote":quote,"locator":{"file":file,"paragraph":para},"support_direction":direction}],
        "source":{"title":"Synthetic","authors":[],"year":None,"version":"1","identifiers":{}},
        "nanopub_publication":{"created_at":"2026-01-01T00:00:00Z","created_by":"test","version":"1"},
@@ -47,6 +47,19 @@ def main():
     tests.append(("two opposing references linked",run(["--nano","n.json","--source-root",".","--trig-out","out.trig"],p).returncode==0))
     trig1=(p/"out.trig").read_bytes(); run(["--nano","n.json","--source-root",".","--trig-out","out2.trig"],p)
     tests.append(("stable serialization",trig1==(p/"out2.trig").read_bytes() and trig1.count(b"np:hasAssertion")==3))
+    # Same relationship under different conditions and epistemic roles must not
+    # collapse into one unconditional RDF fact.
+    scoped_a=record(sid,"a.txt",1,"first quote",scope=["condition alpha"])
+    scoped_b=record(sid2,"b.txt",1,"A reports 2.",direction="contradicts",scope=["condition beta"])
+    interpreted=record(sid,"a.txt",1,"first quote",kind="author_interpretation",scope=["model explanation"])
+    scoped_conflict=record(sid,"a.txt",1,"first quote",subject="A result",obj="conflicted",direction="mixed",kind="cross_source_conflict",links=[scoped_a["id"],scoped_b["id"]],scope=["cross-condition comparison"])
+    scoped_conflict["evidence"].append({"source_id":sid2,"quote":"A reports 2.","locator":{"file":"b.txt","line":1},"support_direction":"contradicts"}); scoped_conflict["id"]=v.stable_id(scoped_conflict)
+    write(p/"n.json",{"nanopublications":[scoped_a,scoped_b,interpreted,scoped_conflict]})
+    sr=run(["--nano","n.json","--source-root",".","--trig-out","scoped.trig"],p); st=(p/"scoped.trig").read_text(encoding="utf-8")
+    tests.append(("scopes and epistemic roles survive TriG",sr.returncode==0 and all(x in st for x in ('rdf:value "condition alpha"','rdf:value "condition beta"','han:assertionKind "author_interpretation"','han:supportDirection "contradicts"'))))
+    tests.append(("conflict links independently queryable",st.count("han:conflictsWith")==2 and "han:mainStatement" in st))
+    bare=f"<{v.iri('entity:A')}> <{v.iri('relation:reports')}> "
+    tests.append(("no unconditional science triple",st.count(" a rdf:Statement ;")==4 and "rdf:subject" in st and "rdf:predicate" in st and "rdf:object" in st and bare not in st))
     try:
       import rdflib
       g=rdflib.Dataset(); g.parse(p/"out.trig",format="trig"); tests.append(("optional RDF parser",len(g)>0))

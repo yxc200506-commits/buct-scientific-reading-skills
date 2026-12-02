@@ -33,7 +33,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 /skills/weekly-skill/validator.py \
 
 ## 记录与 RDF
 
-JSON 字段、规范元组、定位语义见 `record-schema.md`。`validator.py` 只依赖 Python 3 标准库，并机械导出 RDF 1.1 TriG。每条记录恰有 head、assertion、provenance、pubinfo 四个命名图；head 使用 nanopublication vocabulary 的 `np:Nanopublication`、`np:hasAssertion`、`np:hasProvenance`、`np:hasPublicationInfo`。JSON 是无损权威形式，TriG 不添加新科学事实。
+JSON 字段、规范元组、定位语义见 `record-schema.md`。`validator.py` 只依赖 Python 3 标准库，并机械导出 RDF 1.1 TriG。每条记录恰有 head、assertion、provenance、pubinfo 四个命名图；head 使用 nanopublication vocabulary 的 `np:Nanopublication`、`np:hasAssertion`、`np:hasProvenance`、`np:hasPublicationInfo`。科研关系以带 kind、顺序 scope 和不确定性的 `rdf:Statement` 描述，证据立场、结构化定位和稳定来源实体在 provenance 图中，冲突显式链接主观察。不要把 reified statement 当成已断言的裸事实；查询时必须联合 scope/kind。JSON 是稳定 ID 与交换的无损权威形式，TriG 不添加新科学事实。
 
 ## 最终自检
 

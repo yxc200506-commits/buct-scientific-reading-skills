@@ -50,15 +50,16 @@ description: 逐篇阅读科研材料，构建可查询、可增量更新且逐�
 
 ```bash
 python3 scripts/kg.py validate /app/work/documents.json /app/work/graph.json
-python3 scripts/kg.py query /app/work/graph.json --question "哪些关系在指定条件下成立？" --relation supports --show-evidence
+python3 scripts/kg.py query /app/work/graph.json --question "A 指向谁？" --from-id n-a --relation supports --show-evidence
+python3 scripts/kg.py query /app/work/graph.json --question "谁指向 A？" --to-id n-a --show-evidence
 python3 scripts/kg.py export /app/work/graph.json /app/output/graph.jsonl
 python3 scripts/kg.py import /app/output/graph.jsonl /app/work/reloaded.json
 python3 scripts/kg.py validate /app/work/documents.json /app/work/reloaded.json
 ```
 
-至少实际执行 3 个由案例问题驱动的查询，不能只列查询模板。可用 `--entity`、`--relation`、`--source-id`、`--condition KEY=VALUE` 组合筛选；无结果也应记录，并说明是图中无证据，不等同于现实中不存在。把命令的 JSON 输出写入 `result.json.queries`，每条结果携带节点、边和证据。
+至少实际执行 3 个由案例问题驱动的查询，不能只列查询模板。`--entity` 保留旧版“两端任意、子字符串”语义；方向问题使用 `--from-entity`/`--to-entity` 的完整名称或 alias 严格匹配，最稳妥时使用 `--from-id`/`--to-id`。只有问题明确允许反向边时才加 `--include-reverse`；输出的 `match_orientation` 显示该边是否由反向包含得到。相同文本命中多个节点时查询返回 `ambiguous` 和候选，不猜实体；用 `--source-id` 限定来源或稳定节点 ID 消歧。还可用 `--relation`、`--condition KEY=VALUE` 组合筛选；无结果也应记录，并说明是图中无证据，不等同于现实中不存在。把命令的 JSON 输出写入 `result.json.queries`，每条结果携带节点、边和证据。
 
-完成前执行 `resources/checklist.md`。对每个节点和边逐一验证引文能在对应 `source_id + paragraph_id` 原文中精确找到。导出后必须重载并再次校验、查询，确认不是只验证内存对象。
+完成前执行 `resources/checklist.md`。对每个节点和边逐一验证引文能在对应 `source_id + paragraph_id` 原文中精确找到。同一来源的重复 `paragraph_id` 是输入身份冲突，必须修正或标为部分完成；校验器会拒绝，不能让后段静默覆盖旧证据。导出后必须重载并再次校验、查询，确认不是只验证内存对象。
 
 ## 增量更新
 

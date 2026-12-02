@@ -35,6 +35,38 @@ class ParserUnitTest(unittest.TestCase):
             blocks = PARSER.text_fallback("pdftotext", Path("sample.pdf"), 2)
         self.assertEqual(len(blocks), 2); self.assertTrue(all(b["bbox"] is None for b in blocks))
 
+    def test_ocr_pixel_bbox_is_mapped_to_pdf_page_space(self):
+        with tempfile.TemporaryDirectory() as directory:
+            directory = Path(directory); (directory/"page-1.pgm").write_bytes(b"P5\n1200 1600\n255\n" + bytes(1200*1600))
+            pages = [{"width": 600.0, "height": 800.0, "blocks": [], "rendered": True,
+                      "render": {"pixel_width": 1200, "pixel_height": 1600}}]
+            tsv = b"level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext\n5\t1\t1\t1\t1\t1\t200\t400\t400\t200\t99\tGROUND\n"
+            with mock.patch.object(PARSER, "tool", return_value="tesseract"), mock.patch.object(PARSER, "run", return_value=(0, tsv, "")):
+                PARSER.selective_ocr(pages, directory, "auto", [], [])
+            block = pages[0]["blocks"][0]
+            self.assertEqual(block["ocr_pixel_bbox"], [200.0, 400.0, 600.0, 600.0])
+            self.assertEqual(block["bbox"], [100.0, 200.0, 300.0, 300.0])
+            self.assertEqual(block["bbox_coordinate_space"], "pdf_page")
+
+    def test_ocr_groups_words_in_the_same_line_only(self):
+        pages = [{"width": 100, "height": 100, "blocks": [], "rendered": True,
+                  "render": {"pixel_width": 100, "pixel_height": 100}}]
+        raw = b"h\n5\t1\t1\t1\t1\t1\t2\t2\t12\t6\t99\tHelium\n5\t1\t1\t1\t1\t2\t16\t2\t9\t6\t99\tcamera\n5\t1\t1\t1\t2\t1\t2\t15\t14\t6\t99\tOptics\n"
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(PARSER, "tool", return_value="tesseract"), mock.patch.object(PARSER, "run", return_value=(0, raw, "")):
+            PARSER.selective_ocr(pages, Path(folder), "auto", [], [])
+        blocks = pages[0]["blocks"]
+        self.assertEqual([b["text"] for b in blocks], ["Helium camera", "Optics"])
+        self.assertEqual(blocks[0]["bbox"], [2, 2, 25, 8])
+
+    def test_ocr_text_survives_when_geometry_cannot_be_mapped(self):
+        pages = [{"width": None, "height": None, "blocks": [], "rendered": True, "render": {}}]
+        tsv = b"h\n5\t1\t1\t1\t1\t1\t10\t20\t30\t40\t99\tTEXT\n"; warnings = []
+        with tempfile.TemporaryDirectory() as directory, mock.patch.object(PARSER, "tool", return_value="tesseract"), mock.patch.object(PARSER, "run", return_value=(0, tsv, "")):
+            PARSER.selective_ocr(pages, Path(directory), "auto", [], warnings)
+        self.assertEqual(pages[0]["blocks"][0]["text"], "TEXT")
+        self.assertIsNone(pages[0]["blocks"][0]["bbox"])
+        self.assertEqual(warnings[0]["code"], "ocr_geometry_unmapped")
+
     def test_no_tools_produces_no_pages_not_fake_blank(self):
         with mock.patch.object(PARSER, "tool", return_value=None):
             warnings, trace = [], []
@@ -61,6 +93,19 @@ class ParserUnitTest(unittest.TestCase):
 
 
 class WorkflowTest(unittest.TestCase):
+    def test_mixed_native_and_unread_image_page_is_partial(self):
+        with tempfile.TemporaryDirectory() as directory:
+            directory = Path(directory); pdf = directory/"mixed.pdf"; out = directory/"result.json"
+            subprocess.run([sys.executable, "-B", str(ROOT/"scripts/make_fixture.py"), "--kind", "mixed", "--output", str(pdf)], check=True)
+            proc = subprocess.run([sys.executable, "-B", str(ROOT/"scripts/parse_pdf.py"), "--pdf", str(pdf),
+                                   "--case-id", "mixed-pages", "--output", str(out), "--work", str(directory/"work")])
+            result = json.loads(out.read_text(encoding="utf-8"))
+            self.assertEqual(proc.returncode, 0)
+            self.assertEqual([p["page_type"] for p in result["document"]["pages"]], ["native", "image_only"])
+            self.assertEqual(result["status"], "partial")
+            self.assertEqual(result["uncertainty"][0]["pages"], [2])
+            self.assertTrue(result["document"]["pages"][0]["blocks"])
+
     def test_fixture_general_poppler_path_and_order(self):
         with tempfile.TemporaryDirectory() as directory:
             directory = Path(directory); pdf = directory/"fixture.pdf"; out = directory/"result.json"

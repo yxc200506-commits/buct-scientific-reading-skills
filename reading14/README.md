@@ -25,6 +25,6 @@ PYTHONDONTWRITEBYTECODE=1 python3 example/generate.py
 PYTHONDONTWRITEBYTECODE=1 python3 tests/test_validator.py
 ```
 
-测试实测 13 项（若装有 `rdflib` 则 14 项）：引文漂移、邻段错位、哈希错误、重复 ID、分隔符碰撞、两份相反来源与主观察链接、稳定 ID/字节序列化、空语料、bool/整数、坏嵌套类型、未知 schema 关键字披露；并报告夹具 20 条。这里没有宣称平台分数或真实性能基准。
+测试实测 16 项（若装有 `rdflib` 则 17 项）：引文漂移、邻段错位、哈希错误、重复 ID、分隔符碰撞、两份相反来源与主观察链接、跨条件作用域/证据立场/解释类型、冲突 RDF 链接、无条件裸事实规避、稳定 ID/字节序列化、空语料、bool/整数、坏嵌套类型、未知 schema 关键字披露；并报告夹具 20 条。这里没有宣称平台分数或真实性能基准。
 
-限制：标准库校验器只回源 UTF-8 文本（换页符分 page）；PDF/OCR 需执行环境先生成逐页文本旁车并保留映射。实现的是常用 JSON Schema 子集；遇到未知关键字会列出 `not enforced` 警告，绝不声称完整约束已验证。TriG 可由任意 RDF 1.1 解析器消费；测试仅在可选 `rdflib` 已安装时额外解析。
+限制：标准库校验器只回源 UTF-8 文本（换页符分 page）；PDF/OCR 需执行环境先生成逐页文本旁车并保留映射。实现的是常用 JSON Schema 子集；遇到未知关键字会列出 `not enforced` 警告，绝不声称完整约束已验证。TriG 中科研关系采用 `rdf:Statement` 描述而不是无条件裸事实，RDF 读者须联合 kind、scope 与 provenance 解释。TriG 可由任意 RDF 1.1 解析器消费；测试仅在可选 `rdflib` 已安装时额外解析。

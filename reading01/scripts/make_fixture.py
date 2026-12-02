@@ -37,7 +37,39 @@ def build():
     out += f"trailer << /Size {len(objs)+1} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n".encode()
     return bytes(out)
 
+def build_mixed(width=612, height=792):
+    """Two pages: searchable text followed by an image object with no text layer."""
+    native = text(50, height - 60, "SEARCHABLE NATIVE PAGE", 16).encode()
+    pixels = bytes([255] * (80 * 40))
+    # A deterministic dark target makes the image page visibly non-blank without
+    # pretending it contains OCR-readable prose.
+    pixels = bytearray(pixels)
+    for y in range(10, 30):
+        for x in range(15, 65):
+            pixels[y * 80 + x] = 0
+    image_draw = f"q {width} 0 0 {height} 0 0 cm /Im1 Do Q\n".encode()
+    objs = [
+        b"<< /Type /Catalog /Pages 2 0 R >>",
+        b"<< /Type /Pages /Kids [3 0 R 5 0 R] /Count 2 >>",
+        f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 {width} {height}] /Resources << /Font << /F1 8 0 R >> >> /Contents 4 0 R >>".encode(),
+        b"<< /Length " + str(len(native)).encode() + b" >>\nstream\n" + native + b"endstream",
+        f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 {width} {height}] /Resources << /XObject << /Im1 7 0 R >> >> /Contents 6 0 R >>".encode(),
+        b"<< /Length " + str(len(image_draw)).encode() + b" >>\nstream\n" + image_draw + b"endstream",
+        b"<< /Type /XObject /Subtype /Image /Width 80 /Height 40 /ColorSpace /DeviceGray /BitsPerComponent 8 /Length "
+        + str(len(pixels)).encode() + b" >>\nstream\n" + bytes(pixels) + b"\nendstream",
+        b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+    ]
+    out = bytearray(b"%PDF-1.4\n% Original mixed fixture\n"); offsets = [0]
+    for n, obj in enumerate(objs, 1):
+        offsets.append(len(out)); out += f"{n} 0 obj\n".encode() + obj + b"\nendobj\n"
+    xref = len(out); out += f"xref\n0 {len(objs)+1}\n".encode() + b"0000000000 65535 f \n"
+    for off in offsets[1:]: out += f"{off:010d} 00000 n \n".encode()
+    out += f"trailer << /Size {len(objs)+1} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n".encode()
+    return bytes(out)
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--output", required=True)
-    args = ap.parse_args(); Path(args.output).write_bytes(build())
-
+    ap.add_argument("--kind", choices=("general", "mixed"), default="general")
+    ap.add_argument("--width", type=int, default=612); ap.add_argument("--height", type=int, default=792)
+    args = ap.parse_args()
+    Path(args.output).write_bytes(build() if args.kind == "general" else build_mixed(args.width, args.height))

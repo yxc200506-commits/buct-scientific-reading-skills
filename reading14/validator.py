@@ -18,7 +18,7 @@ def canonical_tuple(record):
     ev = record["evidence"]
     value = [a["subject"], a["relation"], a["object"], a["scope"], a["kind"],
              [[x["source_id"], x["quote"], x["locator"], x["support_direction"]] for x in ev],
-             record.get("conflict", {}).get("linked_observations", [])]
+             (record.get("conflict") or {}).get("linked_observations", [])]
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
 
 def stable_id(record):
@@ -185,15 +185,51 @@ def iri(s):
 def lit(s): return json.dumps(str(s),ensure_ascii=False)
 
 def trig(doc):
-    out=["@prefix np: <http://www.nanopub.org/nschema#> .","@prefix prov: <http://www.w3.org/ns/prov#> .","@prefix dct: <http://purl.org/dc/terms/> .","@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .",""]
+    """Losslessly project record semantics without asserting a bare science fact.
+
+    The relationship is represented as rdf:Statement data.  In particular, an
+    author interpretation is not emitted as an unconditional subject/predicate/
+    object triple.  Scope and evidence stance remain attached to queryable
+    resources inside the standard four nanopublication graphs.
+    """
+    out=["@prefix np: <http://www.nanopub.org/nschema#> .","@prefix prov: <http://www.w3.org/ns/prov#> .","@prefix dct: <http://purl.org/dc/terms/> .","@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .","@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .","@prefix han: <urn:han:vocab:> .",""]
     for n in doc["nanopublications"]:
         base=iri(n["id"]); h=base+"#head"; ag=base+"#assertion"; pg=base+"#provenance"; pi=base+"#pubinfo"
         out += [f"<{h}> {{",f"  <{base}> a np:Nanopublication ;",f"    np:hasAssertion <{ag}> ;",f"    np:hasProvenance <{pg}> ;",f"    np:hasPublicationInfo <{pi}> .","}",f"<{ag}> {{"]
         a=n["assertion"]
-        out += [f"  <{base}#subject> <{iri(a['relation'])}> {lit(a['object'])} .",f"  <{base}#subject> dct:title {lit(a['subject'])} .","}",f"<{pg}> {{"]
+        subject=iri("entity:"+a["subject"]); predicate=iri("relation:"+a["relation"]); stmt=base+"#statement"
+        out += [f"  <{ag}> a han:Assertion ; han:assertionKind {lit(a['kind'])} ; han:mainStatement <{stmt}> .",
+                f"  <{stmt}> a rdf:Statement ; rdf:subject <{subject}> ; rdf:predicate <{predicate}> ; rdf:object {lit(a['object'])} .",
+                f"  <{subject}> dct:title {lit(a['subject'])} .",f"  <{predicate}> dct:title {lit(a['relation'])} ."]
+        for j,scope in enumerate(a["scope"]):
+            sn=f"{base}#scope-{j+1}"
+            out += [f"  <{ag}> han:hasScope <{sn}> .",f"  <{sn}> a han:Scope ; han:scopeIndex {j+1} ; rdf:value {lit(scope)} ."]
+        uncertainty=n["uncertainty"]
+        out.append(f"  <{ag}> han:uncertaintyLevel {lit(uncertainty['level'])} .")
+        for j,reason in enumerate(uncertainty["reasons"]):
+            un=f"{base}#uncertainty-reason-{j+1}"
+            out += [f"  <{ag}> han:uncertaintyReason <{un}> .",f"  <{un}> han:reasonIndex {j+1} ; rdf:value {lit(reason)} ."]
+        if a["kind"]=="cross_source_conflict":
+            for rid in n["conflict"]["linked_observations"]:
+                out.append(f"  <{ag}> han:conflictsWith <{iri(rid)}#assertion> .")
+        out += ["}",f"<{pg}> {{"]
         for j,e in enumerate(n["evidence"]):
-            ev=f"{base}#evidence-{j+1}"; out += [f"  <{ag}> prov:wasDerivedFrom <{ev}> .",f"  <{ev}> dct:source {lit(e['source_id'])} ; dct:description {lit(e['quote'])} ; dct:spatial {lit(json.dumps(e['locator'],ensure_ascii=False,separators=(',',':')))} ."]
-        out += ["}",f"<{pi}> {{",f"  <{base}> dct:created {lit(n['nanopub_publication']['created_at'])} ; prov:wasAttributedTo {lit(n['nanopub_publication']['created_by'])} ; dct:hasVersion {lit(n['nanopub_publication']['version'])} .",f"  <{base}#source> dct:title {lit(n['source']['title'])} ; dct:hasVersion {lit(n['source']['version'])} .","}",""]
+            ev=f"{base}#evidence-{j+1}"; source=iri("source-id:"+e["source_id"]); loc=e["locator"]
+            out += [f"  <{ag}> prov:wasDerivedFrom <{ev}> .",
+                    f"  <{ev}> a han:Evidence ; han:evidenceIndex {j+1} ; han:supportDirection {lit(e['support_direction'])} ; prov:hadPrimarySource <{source}> ; dct:description {lit(e['quote'])} ; han:sourceFile {lit(loc['file'])} .",
+                    f"  <{source}> a prov:Entity ; dct:identifier {lit(e['source_id'])} ."]
+            for key in ("page","paragraph","line"):
+                if key in loc: out.append(f"  <{ev}> han:{key} {loc[key]} .")
+        src=n["source"]; source=base+"#source"
+        out += ["}",f"<{pi}> {{",f"  <{base}> dct:created {lit(n['nanopub_publication']['created_at'])} ; prov:wasAttributedTo {lit(n['nanopub_publication']['created_by'])} ; dct:hasVersion {lit(n['nanopub_publication']['version'])} ; han:synthetic {str(n['synthetic']).lower()} ; dct:source <{source}> .",
+                f"  <{source}> a prov:Entity ; dct:title {lit(src['title'])} ; dct:hasVersion {lit(src['version'])} ."]
+        if src["year"] is not None: out.append(f"  <{source}> dct:issued {src['year']} .")
+        for j,author in enumerate(src["authors"]):
+            node=f"{base}#author-{j+1}"; out += [f"  <{source}> dct:creator <{node}> .",f"  <{node}> han:authorIndex {j+1} ; dct:title {lit(author)} ."]
+        for j,(key,value) in enumerate(src["identifiers"].items()):
+            node=f"{base}#identifier-{j+1}"; encoded=json.dumps(value,ensure_ascii=False,separators=(',',':'))
+            out += [f"  <{source}> dct:identifier <{node}> .",f"  <{node}> han:identifierKey {lit(key)} ; rdf:value {lit(encoded)} ."]
+        out += ["}",""]
     return "\n".join(out)
 
 def main():

@@ -194,6 +194,12 @@ def pgm_ink_ratio(path):
     return sum(value < int(match.group(3)) - 8 for value in pixels) / len(pixels) if pixels else None
 
 
+def pgm_size(path):
+    """Return rendered pixel dimensions without depending on an image library."""
+    match = re.match(rb"P5\s+(?:#.*\s+)*(\d+)\s+(\d+)\s+(\d+)\s", path.read_bytes())
+    return (int(match.group(1)), int(match.group(2))) if match else (None, None)
+
+
 def render(pdf, pages, work, trace, warnings):
     exe = tool("pdftoppm")
     trace.append({"tool": "pdftoppm", "available": bool(exe)})
@@ -207,6 +213,9 @@ def render(pdf, pages, work, trace, warnings):
         image = prefix.with_suffix(".pgm")
         page["rendered"] = rc == 0 and image.is_file()
         page["visual_ink_ratio"] = round(pgm_ink_ratio(image), 6) if page["rendered"] else None
+        pixel_width, pixel_height = pgm_size(image) if page["rendered"] else (None, None)
+        page["render"] = {"pixel_width": pixel_width, "pixel_height": pixel_height,
+                          "dpi": 72, "coordinate_space": "render_pixels"}
         if rc:
             warnings.append({"code": "page_render_failed", "page": page_no, "detail": safe_detail(err, pdf, 100)})
 
@@ -242,7 +251,7 @@ def selective_ocr(pages, work, requested, trace, warnings):
         if rc:
             warnings.append({"code": "ocr_failed", "page": page_no, "detail": safe_detail(err, image, 100)})
             continue
-        words = []
+        grouped = {}
         for row in raw.decode("utf-8", "replace").splitlines()[1:]:
             cols = row.split("\t")
             if len(cols) < 12 or not cols[11].strip():
@@ -251,28 +260,33 @@ def selective_ocr(pages, work, requested, trace, warnings):
                 x, y, width, height = map(float, cols[6:10])
             except ValueError:
                 continue
-            words.append((cols[11].strip(), (x, y, x + width, y + height)))
-        if words:
-            # TSV coordinates are measured OCR evidence; group only identical line ids.
-            grouped = {}
-            for row in raw.decode("utf-8", "replace").splitlines()[1:]:
-                cols = row.split("\t")
-                if len(cols) < 12 or not cols[11].strip():
-                    continue
-                try:
-                    x, y, width, height = map(float, cols[6:10])
-                    key = tuple(cols[1:6])
-                except ValueError:
-                    continue
-                grouped.setdefault(key, []).append((cols[11].strip(), (x, y, x + width, y + height)))
+            # The first four IDs locate a line; the fifth locates a word within it.
+            line_key = tuple(cols[1:5])
+            grouped.setdefault(line_key, []).append((cols[11].strip(), (x, y, x + width, y + height)))
+        if grouped:
             blocks = []
+            render_meta = page.get("render", {})
+            pixel_width, pixel_height = render_meta.get("pixel_width"), render_meta.get("pixel_height")
+            can_map = bool(page.get("width") and page.get("height") and pixel_width and pixel_height)
+            if not can_map:
+                warnings.append({"code": "ocr_geometry_unmapped", "page": page_no,
+                                 "detail": "OCR text is retained, but render-pixel boxes cannot be mapped to PDF page coordinates."})
             for serial, line_words in enumerate(grouped.values(), 1):
                 text = " ".join(item[0] for item in line_words)
                 coords = [item[1] for item in line_words]
+                pixel_bbox = [min(v[0] for v in coords), min(v[1] for v in coords),
+                              max(v[2] for v in coords), max(v[3] for v in coords)]
+                bbox = ([round(pixel_bbox[0] * page["width"] / pixel_width, 2),
+                         round(pixel_bbox[1] * page["height"] / pixel_height, 2),
+                         round(pixel_bbox[2] * page["width"] / pixel_width, 2),
+                         round(pixel_bbox[3] * page["height"] / pixel_height, 2)]
+                        if can_map else None)
                 blocks.append({"id": f"p{page_no}-b{serial}", "physical_page": page_no,
                                "type": classify(text), "text": text,
-                               "bbox": [round(min(v[0] for v in coords), 2), round(min(v[1] for v in coords), 2),
-                                        round(max(v[2] for v in coords), 2), round(max(v[3] for v in coords), 2)],
+                               "bbox": bbox,
+                               "bbox_coordinate_space": "pdf_page" if can_map else None,
+                               "ocr_pixel_bbox": [round(v, 2) for v in pixel_bbox],
+                               "ocr_pixel_coordinate_space": "render_pixels",
                                "method": "ocr", "flow": None, "layout_block": None,
                                "visual_semantics_verified": False})
             page["blocks"] = blocks
@@ -408,8 +422,9 @@ def main():
                 elements.append({"id": f"e{len(elements)+1}", **block, "attachment": None})
     summary = {"pages": len(pages), "blocks": sum(len(p["blocks"]) for p in pages),
                "elements": len(elements), "anchors": len(sources)}
-    uncertain_pages = [p["physical_page"] for p in pages if p["page_type"] in ("unknown", "visual_only")]
-    uncertainty = ([{"code": "unknown_pages", "pages": uncertain_pages}] if uncertain_pages else [])
+    uncertain_pages = [p["physical_page"] for p in pages if p["page_type"] in ("unknown", "visual_only", "image_only")]
+    uncertainty = ([{"code": "unread_pages", "pages": uncertain_pages,
+                     "detail": "Pages have no extracted text; visual content was not interpreted."}] if uncertain_pages else [])
     status = "success" if pages and sources and not uncertain_pages else ("partial" if pages else "unable")
     document = {"input": pdf.name, "physical_page_order": list(range(1, len(pages)+1)), "pages": pages}
     changes = ["Extracted editable page/line structure with source anchors"]

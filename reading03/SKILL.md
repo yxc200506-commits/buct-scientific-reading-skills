@@ -11,9 +11,9 @@ Produce a faithful translation, not a summary. Read the actual files supplied wi
 
 1. Work under `/app/work`. Inspect `/input/case.json` and `task.md`, then enumerate only the material paths they provide. Never infer missing text. For PDFs, extract the real text and visually inspect pages when extraction order, equations, columns, tables, or captions are ambiguous.
 2. Copy `case_id` exactly. Record every field in `output_contract` before drafting. The final `/app/output/result.json` must retain every original contract field, even when its value is `null`, empty, or an honest partial result.
-3. Define the requested range. Make a source inventory in reading order: headings, paragraphs, list items, captions, table cells/rows, displayed equations, footnotes, and references in scope. Assign stable IDs such as `p003.par02.s01`, `p004.fig2.cap`, or `p005.tbl1.r03.c02`. Never use page number alone as alignment.
+3. Define the requested range. For multi-paragraph work, make a small, original-ordered source inventory as a working artifact separate from aligned output: one stable `source_id`, kind, and exact source span per heading, paragraph/sentence, list item, caption, table cell/row, equation, footnote, or reference in scope. IDs such as `p003.par02.s01` or `p004.fig2.cap` must identify unique spans; if an imported ID repeats ambiguously, refine it before deciding coverage rather than treating a valid translation as failed. This inventory is QA evidence, not a new mandatory final-contract field.
 4. Segment at source sentence or indivisible table/equation boundaries. Do not merge non-adjacent source spans. When a sentence crosses a page or column, use one segment ID and record both locations. Preserve the literal source span in each record.
-5. Build a small case-specific glossary before translation. Each entry has source term, locked target term, variants rejected, first evidence location, and optional note. Apply it to titles, body, captions, tables, and conclusions. Do not force a glossary term where the source sense differs.
+5. Build a small case-specific glossary before translation. Each entry has source term, locked target term, variants rejected, first evidence location, and optional note. Apply it to titles, body, captions, tables, and conclusions. When the source first defines an acronym and supplied bilingual terminology must be locked, optionally record `locked_definition` with literal source expansion/acronym and target expansion/acronym on that inventory span. Literal presence is auditable evidence only; generic regex cannot prove semantic adequacy. Do not force a glossary term where the source sense differs.
 6. Translate each segment with its immediate predecessor/successor and relevant glossary entries in view. Prefer concise scientific wording. Preserve logical scope and attachment before improving fluency:
    - keep `not/no/without/未/不/无` attached to the same predicate or quantity;
    - retain hedge strength (`may/可能`, `suggest/提示`, `approximately/约`) and do not turn it into certainty;
@@ -28,7 +28,7 @@ Produce a faithful translation, not a summary. Read the actual files supplied wi
    ```
 
    The input format is documented in `resources/example.json`. The helper is diagnostic: review its findings against the source and do not silently rewrite text based only on regex output.
-9. Run a coverage pass against the source inventory and a separate integrity pass for glossary consistency, polarity/hedges, tuple assignments, citations, labels, equations, and placeholders. Record changes as `segment_id`, before, after, reason, and evidence location.
+9. Run a coverage pass against the separate source inventory and a separate integrity pass for glossary consistency, polarity/hedges, tuple assignments, citations, labels, equations, and placeholders. For multi-paragraph work, give each aligned record its unique `source_id`, pass `source_inventory` beside `segments` to the helper, and resolve every missing, duplicate, unknown, untracked, out-of-order, span-mismatched, or definition finding before `success`. A caption or negative result is not optional. Explicitly intended reordering or spanning still requires documented human review; it is not an automatic pass. Legacy single-segment files may omit the inventory. Record changes as `segment_id`, before, after, reason, and evidence location.
 10. Save useful editable artifacts early under `/app/output` (for example `bilingual.md`, `glossary.json`, `qa.json`) and finish `result.json`. Use only fields permitted by the contract for the primary result; place extra detail in a contract-supported artifact or evidence field.
 
 ## Status and human review
@@ -51,4 +51,3 @@ Require human review for unreadable scans; uncertain OCR; multi-column order amb
 - `resources/example.json`: synthetic benign optics/materials input, not a formal case answer.
 - `tests/test_check_anchors.py`: runnable regression tests, including equal-inventory arm swaps and documented limitations.
 - `README.md`: concise Chinese usage notes.
-

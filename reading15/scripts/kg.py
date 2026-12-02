@@ -18,10 +18,23 @@ def stable_id(kind, *parts):
 def validate(doc_path, graph_path):
     docs, graph = load(doc_path), load(graph_path); errors=[]; warnings=[]
     paras={}
+    doc_sources=set()
     for s in docs.get("sources", []):
         sid=s.get("source_id")
-        for p in s.get("paragraphs", []): paras[(sid,p.get("paragraph_id"))]=p.get("text","")
-    sources={s.get("source_id") for s in graph.get("sources",[])}
+        if not sid or sid in doc_sources:
+            errors.append("missing or duplicate documents source_id: "+str(sid))
+        doc_sources.add(sid)
+        for p in s.get("paragraphs", []):
+            key=(sid,p.get("paragraph_id"))
+            if not p.get("paragraph_id") or key in paras:
+                errors.append("missing or duplicate paragraph identity: "+str(key))
+                continue
+            paras[key]=p.get("text","")
+    sources=set()
+    for s in graph.get("sources",[]):
+        sid=s.get("source_id")
+        if not sid or sid in sources: errors.append("missing or duplicate graph source_id: "+str(sid))
+        sources.add(sid)
     nodes={n.get("id"):n for n in graph.get("nodes",[])}
     if graph.get("schema_version") != "kg-1.0": errors.append("schema_version must be kg-1.0")
     for group in ("sources","nodes","edges"):
@@ -64,16 +77,50 @@ def query(graph, args):
         if not args.entity: return True
         z=args.entity.casefold()
         return z in n.get("label","").casefold() or any(z in m.get("text","").casefold() for m in n.get("mentions",[]))
+    def exact_entity_match(n, text):
+        z=text.casefold()
+        values=[n.get("label","")]
+        values.extend(m.get("text","") for m in n.get("mentions",[]))
+        values.extend(a.get("text","") if isinstance(a,dict) else str(a) for a in n.get("aliases",[]))
+        return any(z == value.casefold() for value in values)
+    def resolve(text, node_id, role):
+        if node_id:
+            if node_id not in nodes: return None, {"role":role,"selector":node_id,"reason":"unknown node id","candidates":[]}
+            return {node_id}, None
+        if not text: return None, None
+        ids={nid for nid,n in nodes.items() if exact_entity_match(n,text) and ev_source(n)}
+        candidates=[{"id":nid,"label":nodes[nid].get("label"),"type":nodes[nid].get("type")} for nid in sorted(ids)]
+        if not ids: return None, {"role":role,"selector":text,"reason":"no exact label, mention, or alias matched","candidates":[]}
+        if len(ids)>1: return None, {"role":role,"selector":text,"reason":"ambiguous entity; select a stable node id","candidates":candidates}
+        return ids, None
+    from_ids, from_problem=resolve(args.from_entity,args.from_id,"from")
+    to_ids, to_problem=resolve(args.to_entity,args.to_id,"to")
+    problems=[x for x in (from_problem,to_problem) if x]
     matched_nodes=[]
     if args.entity:
         for n in nodes.values():
             if entity_match(n) and ev_source(n):
                 matched_nodes.append(n if args.show_evidence else {k:v for k,v in n.items() if k!="evidence"})
     selected=[]
+    if problems:
+        return {"status":"ambiguous" if any(p["reason"].startswith("ambiguous") for p in problems) else "no_match",
+                "question":args.question,"filters":{"entity":args.entity,"relation":args.relation,"source_id":args.source_id,
+                "conditions":args.condition,"from_entity":args.from_entity,"from_id":args.from_id,
+                "to_entity":args.to_entity,"to_id":args.to_id,"include_reverse":args.include_reverse},
+                "resolution_problems":problems,"node_count":len(matched_nodes),"matched_nodes":matched_nodes,
+                "result_count":0,"results":[],"interpretation":"endpoint selector was not uniquely resolved; no edges were returned"}
     for e in graph.get("edges",[]):
         if args.relation and e.get("relation") != args.relation: continue
         if not ev_source(e): continue
         if args.entity and not (entity_match(nodes.get(e.get("source"),{})) or entity_match(nodes.get(e.get("target"),{}))): continue
+        orientation="forward"
+        direct_from=from_ids is None or e.get("source") in from_ids
+        direct_to=to_ids is None or e.get("target") in to_ids
+        if not (direct_from and direct_to):
+            reverse_from=from_ids is None or e.get("target") in from_ids
+            reverse_to=to_ids is None or e.get("source") in to_ids
+            if not args.include_reverse or not (reverse_from and reverse_to): continue
+            orientation="reverse"
         ok=True
         for item in args.condition:
             if "=" not in item: raise ValueError("condition must be KEY=VALUE")
@@ -81,13 +128,15 @@ def query(graph, args):
             if str(e.get("conditions",{}).get(k)) != v: ok=False
         if ok:
             row={"edge":e,"source_node":nodes.get(e.get("source")),"target_node":nodes.get(e.get("target"))}
+            row["match_orientation"]=orientation
             if not args.show_evidence:
                 row["edge"]={k:v for k,v in e.items() if k!="evidence"}
             selected.append(row)
     if selected: meaning="supported graph edges matched; scope is limited to supplied evidence"
-    elif matched_nodes: meaning="entities matched, but no supported graph edge matched the filters"
+    elif matched_nodes or from_ids or to_ids: meaning="entities matched, but no supported graph edge matched the filters"
     else: meaning="no supported graph entity or edge matched"
-    return {"question":args.question,"filters":{"entity":args.entity,"relation":args.relation,"source_id":args.source_id,"conditions":args.condition},
+    return {"status":"ok","question":args.question,"filters":{"entity":args.entity,"relation":args.relation,"source_id":args.source_id,"conditions":args.condition,
+            "from_entity":args.from_entity,"from_id":args.from_id,"to_entity":args.to_entity,"to_id":args.to_id,"include_reverse":args.include_reverse},
             "node_count":len(matched_nodes),"matched_nodes":matched_nodes,"result_count":len(selected),"results":selected,"interpretation":meaning}
 
 KINDS=("sources","nodes","edges","alignment_decisions","open_items","change_records")
@@ -114,11 +163,16 @@ def main():
     p=argparse.ArgumentParser(); sub=p.add_subparsers(dest="cmd",required=True)
     v=sub.add_parser("validate"); v.add_argument("documents"); v.add_argument("graph")
     q=sub.add_parser("query"); q.add_argument("graph"); q.add_argument("--question",required=True); q.add_argument("--entity"); q.add_argument("--relation"); q.add_argument("--source-id"); q.add_argument("--condition",action="append",default=[]); q.add_argument("--show-evidence",action="store_true")
+    q.add_argument("--from-entity",help="exact source-node label, mention, or alias"); q.add_argument("--from-id",help="stable source-node id")
+    q.add_argument("--to-entity",help="exact target-node label, mention, or alias"); q.add_argument("--to-id",help="stable target-node id")
+    q.add_argument("--include-reverse",action="store_true",help="also match the endpoint selectors with source and target swapped")
     e=sub.add_parser("export"); e.add_argument("graph"); e.add_argument("jsonl")
     i=sub.add_parser("import"); i.add_argument("jsonl"); i.add_argument("graph")
     s=sub.add_parser("id"); s.add_argument("kind"); s.add_argument("parts",nargs="+")
     a=p.parse_args()
     try:
+        if a.cmd=="query" and ((a.from_entity and a.from_id) or (a.to_entity and a.to_id)):
+            raise ValueError("use either entity text or node id for each endpoint, not both")
         if a.cmd=="validate": out=validate(a.documents,a.graph)
         elif a.cmd=="query": out=query(load(a.graph),a)
         elif a.cmd=="export": out=export_jsonl(a.graph,a.jsonl)

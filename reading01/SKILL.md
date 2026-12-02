@@ -21,11 +21,11 @@ Use the bundled CLI before answering scientific-PDF questions. It extracts; it d
 
 ## Output contract
 
-The CLI emits UTF-8 JSON with `case_id`, mapped `result`, `status`, `sources`, `uncertainty`, `changes`, `document`, `elements`, `warnings`, and `tool_trace`. Blocks have stable IDs, physical page, type, text, extraction method, and a bounding box `[x0,y0,x1,y1]` only when measured; text-only fallback uses `null`. Regex labels tables, captions, and formulas as candidates and keeps visual semantic verification separate. Page records distinguish `native`, `scanned_ocr`, `image_only`, `blank`, and `unknown`.
+The CLI emits UTF-8 JSON with `case_id`, mapped `result`, `status`, `sources`, `uncertainty`, `changes`, `document`, `elements`, `warnings`, and `tool_trace`. Blocks have stable IDs, physical page, type, text, extraction method, and a bounding box `[x0,y0,x1,y1]` only when measured. `bbox` is in the page coordinate space reported by Poppler (top-left origin). OCR also records its measured `ocr_pixel_bbox`; it is scaled to page space only when both render-pixel and page dimensions are known. Otherwise `bbox` is `null` and `ocr_geometry_unmapped` states the boundary. Regex labels tables, captions, and formulas as candidates and keeps visual semantic verification separate. Page records distinguish `native`, `scanned_ocr`, `image_only`, `visual_only`, `blank`, and `unknown`; any un-OCRed image/visual page makes the document `partial`, even when other pages have good native text.
 
 ## Dependencies and limits
 
-Python 3.9+ is required. Poppler `pdfinfo` and `pdftotext` enable general native extraction; `pdftoppm` enables page rendering; `pdfimages` improves image detection. `tesseract` is optional. Missing tools are reported, not hidden. OCR coordinates and column order are heuristic. Merged cells, vector-only plots, font encodings, handwritten text, and mathematical layout may require visual/manual review. Password-protected, corrupt, or permission-restricted PDFs return an honest non-success status.
+Python 3.9+ is required. Poppler `pdfinfo` and `pdftotext` enable general native extraction; `pdftoppm` enables page rendering; `pdfimages` improves image detection. `tesseract` is optional. Missing tools are reported, not hidden. OCR text, line grouping, coordinates after scaling, rotation/crop behavior, and column order remain heuristic and require visual review when exact geometry matters. Merged cells, vector-only plots, font encodings, handwritten text, and mathematical layout may require manual review. Password-protected, corrupt, or permission-restricted PDFs return an honest non-success status.
 
 Minimal real invocation (run from this Skill directory; illustrative, not an official result):
 

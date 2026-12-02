@@ -31,3 +31,7 @@
 ## TriG
 
 `--trig-out FILE` 机械导出 RDF 1.1 TriG。每条 nanopub 有四个命名图：`#head`、`#assertion`、`#provenance`、`#pubinfo`。head 使用 `np:Nanopublication`、`np:hasAssertion`、`np:hasProvenance`、`np:hasPublicationInfo`（`http://www.nanopub.org/nschema#`）。provenance 使用 PROV-O；pubinfo 同时保留 nanopub 创建信息与独立的输入材料书目信息。JSON 仍是无损权威记录，TriG 不增添科学事实。
+
+assertion 图不把科研关系导出成无条件裸三元组，而以 `han:mainStatement` 指向 `rdf:Statement`；其 `rdf:subject`、`rdf:predicate`、`rdf:object` 可独立查询。`han:assertionKind`、有顺序的 `han:hasScope` 节点、不确定性及 `han:conflictsWith` 与该 assertion 同图，因此相同关系在不同条件或认识论角色下不会坍缩。provenance 图逐项保留证据顺序、`han:supportDirection`、逐字引文、结构化文件/页/段/行定位，并用 `prov:hadPrimarySource` 绑定由 `source_id` 稳定得到的来源实体。pubinfo 图保留 `synthetic`、创建信息和输入材料的标题、作者顺序、年份、版本、标识符。`han:` 为本工具的 `urn:han:vocab:` 扩展词表。
+
+RDF reification 只描述“记录声称了这个关系”，不蕴含该关系本身为真；尤其 `author_interpretation` 不会被提升成直接观察事实。RDF 消费者应从 assertion 图的 statement、kind 和 scope 联合读取，证据立场则从对应 provenance 图读取。数组顺序通过显式整数索引保留；JSON 仍是稳定 ID 与交换的权威形式。
